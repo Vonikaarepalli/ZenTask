@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Signup</title>
+  <style>
+    /* ===== RESET AND BASE ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    /* ===== BACKGROUND GRADIENT ===== */
+    body {
+      background: linear-gradient(135deg, #f43f5e, #ec4899, #fbcfe8);
+      background-size: 200% 200%;
+      animation: gradientMove 10s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ===== FORM CONTAINER ===== */
+    .signup-container {
+      background-color: rgba(255, 255, 255, 0.95);
+      border: 1px solid #fbcfe8;
+      border-radius: 14px;
+      padding: 40px 30px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 8px 24px rgba(244, 63, 94, 0.3);
+      text-align: center;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    /* ===== TITLE ===== */
+    h2 {
+      font-size: 26px;
+      margin-bottom: 20px;
+      color: #ec4899;
+    }
+
+    /* ===== FORM ===== */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      text-align: left;
+    }
+
+    form label {
+      font-weight: 600;
+      color: #333;
+    }
+
+    input {
+      padding: 12px 14px;
+      font-size: 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      background-color: #fefefe;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    input:focus {
+      border-color: #ec4899;
+      box-shadow: 0 0 6px rgba(236, 72, 153, 0.4);
+      outline: none;
+    }
+
+    /* ===== BUTTON ===== */
+    button {
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background-color: #ec4899;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #c02673;
+      transform: scale(1.05);
+    }
+
+    /* ===== LINK BELOW FORM ===== */
+    p {
+      margin-top: 16px;
+      font-size: 0.95rem;
+      color: #444;
+    }
+
+    a {
+      color: #f43f5e;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    a:hover {
+      color: #c02673;
+      text-decoration: underline;
+    }
+
+    /* ===== ANIMATION ===== */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 500px) {
+      .signup-container {
+        padding: 30px 20px;
+        width: 90%;
+      }
+
+      h2 {
+        font-size: 22px;
+      }
+
+      button {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="signup-container">
+    <h2>Create an Account</h2>
+    <form action="signup.php" method="post" class="signup-form">
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" required />
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required />
+
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password" required />
+
+      <button type="submit">Sign Up</button>
+    </form>
+    <p>Already have an account? <a href="login.html">Login here</a></p>
+  </div>
+
+</body>
+</html>
